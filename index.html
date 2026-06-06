@@ -1,0 +1,369 @@
+```html
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SkillX 🚀</title>
+
+  <link rel="stylesheet" href="style.css">
+
+</head>
+<body>
+
+<!-- ================= NAVBAR ================= -->
+<nav class="navbar">
+
+  <div class="logo">
+    SkillX 🚀
+  </div>
+
+  <div class="nav-links">
+
+    <span onclick="showSection('home')">
+      Home
+    </span>
+
+    <span onclick="showSection('users')">
+      Users
+    </span>
+
+    <span onclick="showSection('matches')">
+      Matches
+    </span>
+
+    <span onclick="showSection('chat')">
+      Chat
+    </span>
+
+    <span onclick="showSection('profile')">
+      Profile
+    </span>
+
+    <span onclick="showSection('auth')">
+      Login
+    </span>
+
+    <span onclick="logout()">
+      Logout
+    </span>
+<span onclick="showSection('feed')">
+  Feed
+</span>
+  </div>
+
+</nav>
+
+<!-- ================= MAIN ================= -->
+<div class="container">
+
+  <!-- ================= HOME ================= -->
+  <section id="home" class="section active">
+
+    <div class="hero">
+
+      <h1>
+        Welcome To SkillX 🚀
+      </h1>
+
+      <p>
+        Learn Skills • Teach Skills • Connect With People
+      </p>
+
+    </div>
+
+    <!-- SLIDER -->
+    <div class="slider">
+
+      <img
+        id="sliderImage"
+        src="https://picsum.photos/1000/350?random=1"
+      >
+
+    </div>
+
+    <!-- TOP USERS -->
+    <h2>
+      Top Users 🌟
+    </h2>
+
+    <div
+      id="userSlider"
+      class="user-slider"
+    ></div>
+
+  </section>
+  <section id="feed" class="section">
+
+  <h2>Community Feed 📢</h2>
+
+  <div class="post-create">
+
+    <textarea
+      id="postText"
+      placeholder="Share something..."
+    ></textarea>
+
+    <input
+      type="file"
+      id="postImage"
+    >
+
+    <button onclick="createPost()">
+      Post
+    </button>
+
+  </div>
+
+  <div id="feedPosts"></div>
+
+</section>
+
+  <!-- ================= AUTH ================= -->
+  <section
+    id="auth"
+    class="section"
+  >
+
+    <div class="auth-box">
+
+      <h2>Login</h2>
+
+      <input
+        id="loginEmail"
+        type="email"
+        placeholder="Email"
+      >
+
+      <input
+        id="loginPassword"
+        type="password"
+        placeholder="Password"
+      >
+
+      <button onclick="login()">
+        Login
+      </button>
+
+      <hr>
+
+      <h2>Register</h2>
+
+      <input
+        id="name"
+        placeholder="Full Name"
+      >
+
+      <input
+        id="email"
+        type="email"
+        placeholder="Email"
+      >
+
+      <input
+        id="password"
+        type="password"
+        placeholder="Password"
+      >
+
+      <button onclick="register()">
+        Register
+      </button>
+
+    </div>
+
+  </section>
+
+  <!-- ================= USERS ================= -->
+  <section id="users" class="section">
+
+  <div class="users-header">
+
+    <h2>Discover People 👥</h2>
+
+    <input
+      type="text"
+      id="userSearch"
+      placeholder="🔍 Search by name or skill..."
+      onkeyup="searchUsers()"
+    >
+
+  </div>
+
+  <div
+    id="usersList"
+    class="users-grid"
+  ></div>
+
+</section>
+
+  <!-- ================= MATCHES ================= -->
+  <section
+    id="matches"
+    class="section"
+  >
+
+    <div class="section-header">
+
+      <h2>
+        Skill Matches 🎯
+      </h2>
+
+      <button onclick="getMatches()">
+        Load Matches
+      </button>
+
+    </div>
+
+    <div id="matchList"></div>
+
+  </section>
+
+  <!-- ================= CHAT ================= -->
+  <section
+    id="chat"
+    class="section"
+  >
+
+    <div class="chat-container">
+
+      <!-- LEFT USERS -->
+      <div class="chat-users">
+
+        <h3>
+          Users
+        </h3>
+
+        <div id="chatUsers"></div>
+
+      </div>
+
+      <!-- RIGHT CHAT -->
+      <div class="chat-area">
+
+        <div
+          id="selectedUser"
+          class="selected-user"
+        >
+          Select a user
+        </div>
+
+        <div id="chatBox"></div>
+
+        <div class="chat-input">
+
+          <input
+            type="file"
+            id="chatImage"
+          >
+
+          <input
+            id="msg"
+            placeholder="Type message..."
+          >
+
+          <button onclick="sendMessage()">
+            Send
+          </button>
+
+        </div>
+
+      </div>
+
+    </div>
+
+  </section>
+
+  <!-- ================= PROFILE ================= -->
+  <section
+    id="profile"
+    class="section"
+  >
+
+    <h2>
+      My Profile 👤
+    </h2>
+
+    <div class="profile-card">
+
+      <img
+        id="profilePreview"
+        class="profile-img"
+        src="https://i.pravatar.cc/150"
+      >
+
+      <input
+        type="file"
+        id="profilePic"
+      >
+
+      <h3 id="userName">
+        User Name
+      </h3>
+
+      <p id="userEmail">
+        Email
+      </p>
+
+      <textarea
+        id="bio"
+        placeholder="Write your bio..."
+      ></textarea>
+
+      <input
+        id="offered"
+        placeholder="Skills Offered (React,Node)"
+      >
+
+      <input
+        id="wanted"
+        placeholder="Skills Wanted (Python,AI)"
+      >
+
+      <button onclick="updateProfile()">
+        Save Profile
+      </button>
+
+    </div>
+
+  </section>
+
+</div>
+<div
+  id="postModal"
+  class="modal"
+  style="display:none"
+>
+
+  <div class="modal-content">
+
+    <span
+      class="close"
+      onclick="closeModal()"
+    >
+      ✖
+    </span>
+
+    <div id="postContent"></div>
+
+  </div>
+
+</div>
+
+<!-- ================= FOOTER ================= -->
+<footer>
+
+  <p>
+    © 2026 SkillX | Learn • Share • Grow 🚀
+  </p>
+
+</footer>
+
+<!-- ================= JS ================= -->
+<script src="https://cdnjs.cloudflare.com/ajax/libs/socket.io/4.7.5/socket.io.min.js">
+  
+</script><script src="app.js"></script>
+
+</body>
+</html>
+```
